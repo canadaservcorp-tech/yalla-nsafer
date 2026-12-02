@@ -922,6 +922,7 @@ alter table public.source_check_runs enable row level security;
 create table if not exists public.tajamo3_members (
   id uuid primary key default gen_random_uuid(),
   full_name text not null,
+  email text,
   whatsapp text not null,
   city text not null,
   field_skills text not null,

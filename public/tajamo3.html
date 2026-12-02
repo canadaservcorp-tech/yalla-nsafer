@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23fff' font-family='sans-serif' font-size='34' font-weight='700'%3ET%3C/text%3E%3C/svg%3E" />
   <title>تجمع شباب العرب — مونتريال ولافال | Tajamo3 Shabab l 3arab — Montréal &amp; Laval</title>
   <meta name="description" content="صفحة إنسانية واجتماعية لمساعدة بعضنا في الغربة في مونتريال ولافال: فرص عمل، نصائح مهنية، وأنشطة ولقاءات. ممنوع السياسة والدين." />
   <style>
@@ -131,7 +132,7 @@
     .field { margin-bottom: 16px; }
     label.field-label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
     .req { color: #dc2626; }
-    input[type="text"], input[type="tel"], select, textarea {
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea {
       width: 100%;
       padding: 11px 12px;
       border: 1px solid var(--border);
@@ -311,13 +312,18 @@
           </div>
 
           <div class="field">
-            <label class="field-label" for="whatsapp"><span data-i18n="lblWa">رقم الواتساب</span> <span class="req">*</span></label>
-            <input type="tel" id="whatsapp" name="whatsapp" required maxlength="40" autocomplete="tel" placeholder="+1 514 000 0000" dir="ltr" />
-            <div class="hint" data-i18n="hintWa">مع رمز البلد (مثال: +1 514 أو +1 450)</div>
+            <label class="field-label" for="email"><span data-i18n="lblEmail">البريد الإلكتروني</span> <span class="req">*</span></label>
+            <input type="email" id="email" name="email" required maxlength="160" autocomplete="email" placeholder="name@example.com" dir="ltr" />
           </div>
         </div>
 
         <div class="grid-2">
+          <div class="field">
+            <label class="field-label" for="whatsapp"><span data-i18n="lblWa">رقم الموبايل / الواتساب</span> <span class="req">*</span></label>
+            <input type="tel" id="whatsapp" name="whatsapp" required maxlength="40" autocomplete="tel" placeholder="+1 514 000 0000" dir="ltr" />
+            <div class="hint" data-i18n="hintWa">مع رمز البلد (مثال: +1 514 أو +1 450)</div>
+          </div>
+
           <div class="field">
             <label class="field-label" for="city"><span data-i18n="lblCity">المدينة / المنطقة</span> <span class="req">*</span></label>
             <select id="city" name="city" required>
@@ -329,12 +335,12 @@
               <option value="Other" data-i18n="optOther">أخرى / Autre / Other</option>
             </select>
           </div>
+        </div>
 
-          <div class="field">
-            <label class="field-label" for="fieldSkills"><span data-i18n="lblField">المجال أو المهارات</span> <span class="req">*</span></label>
-            <input type="text" id="fieldSkills" name="field_skills" required maxlength="200" />
-            <div class="hint" data-i18n="hintField">مثال: بناء، برمجة، توصيل، محاسبة، طالب، ميكانيك...</div>
-          </div>
+        <div class="field">
+          <label class="field-label" for="fieldSkills"><span data-i18n="lblField">المجال أو المهارات</span> <span class="req">*</span></label>
+          <input type="text" id="fieldSkills" name="field_skills" required maxlength="200" />
+          <div class="hint" data-i18n="hintField">مثال: بناء، برمجة، توصيل، محاسبة، طالب، ميكانيك...</div>
         </div>
 
         <div class="field">
@@ -381,8 +387,7 @@
     </section>
 
     <div class="footer-links">
-      <a href="/tajamo3/flyer" data-i18n="linkFlyer">طباعة ملصق QR للمجموعة</a>
-      <a href="/" data-i18n="linkHome">Yalla Nsafer</a>
+      <a href="/tajamo3/flyer" id="flyerLink" data-i18n="linkFlyer">طباعة ملصق QR للمجموعة</a>
     </div>
   </main>
 
@@ -404,7 +409,8 @@
         formTitle: 'سجّل بياناتك للانضمام إلى المجموعة',
         formSub: 'يستغرق التسجيل أقل من دقيقة، ويظهر لك رابط مجموعة الواتساب مباشرة بعد الإرسال.',
         lblName: 'الاسم الكامل',
-        lblWa: 'رقم الواتساب',
+        lblEmail: 'البريد الإلكتروني',
+        lblWa: 'رقم الموبايل / الواتساب',
         hintWa: 'مع رمز البلد (مثال: +1 514 أو +1 450)',
         lblCity: 'المدينة / المنطقة',
         optSelect: 'اختر المدينة...',
@@ -427,8 +433,7 @@
         waShareBtn: 'ادعُ صديقاً عبر واتساب',
         waShareText: 'انضم معنا إلى «تجمع شباب العرب — مونتريال ولافال» (صفحة إنسانية واجتماعية للعمل، النصائح، والأنشطة — ممنوع السياسة والدين): ',
         waPending: 'تم حفظ بياناتك بنجاح. سيقوم مسؤول المجموعة بتفعيل رابط الواتساب قريباً أو إضافتك مباشرة.',
-        linkFlyer: 'طباعة ملصق QR للمجموعة',
-        linkHome: 'Yalla Nsafer'
+        linkFlyer: 'طباعة ملصق QR للمجموعة'
       },
       fr: {
         dir: 'ltr',
@@ -446,7 +451,8 @@
         formTitle: 'Inscrivez-vous pour rejoindre le groupe',
         formSub: "Moins d'une minute. Le lien d'invitation WhatsApp s'affiche immédiatement après l'envoi.",
         lblName: 'Nom complet',
-        lblWa: 'Numéro WhatsApp',
+        lblEmail: 'Adresse courriel',
+        lblWa: 'Numéro mobile / WhatsApp',
         hintWa: 'Avec indicatif (ex. +1 514 ou +1 450)',
         lblCity: 'Ville / Région',
         optSelect: 'Choisir une ville...',
@@ -469,8 +475,7 @@
         waShareBtn: 'Inviter un ami sur WhatsApp',
         waShareText: "Rejoins Tajamo3 Shabab l 3arab — Montréal & Laval (entraide emploi, conseils et activités — sans politique ni religion) : ",
         waPending: "Votre inscription est enregistrée. L'administrateur activera le lien WhatsApp sous peu ou vous ajoutera directement.",
-        linkFlyer: "Imprimer l'affiche QR du groupe",
-        linkHome: 'Yalla Nsafer'
+        linkFlyer: "Imprimer l'affiche QR du groupe"
       },
       en: {
         dir: 'ltr',
@@ -488,7 +493,8 @@
         formTitle: 'Register to Join the Group',
         formSub: 'Takes under a minute. Your WhatsApp invite link appears immediately after submitting.',
         lblName: 'Full Name',
-        lblWa: 'WhatsApp Number',
+        lblEmail: 'Email Address',
+        lblWa: 'Mobile / WhatsApp Number',
         hintWa: 'Include country code (e.g. +1 514 or +1 450)',
         lblCity: 'City / Area',
         optSelect: 'Select a city...',
@@ -511,13 +517,16 @@
         waShareBtn: 'Invite a Friend on WhatsApp',
         waShareText: 'Join Tajamo3 Shabab l 3arab — Montréal & Laval (jobs, career advice & social activities — no politics or religion): ',
         waPending: 'Your registration is saved. The group admin will activate the WhatsApp link shortly or add you directly.',
-        linkFlyer: 'Print QR Code Flyer',
-        linkHome: 'Yalla Nsafer'
+        linkFlyer: 'Print QR Code Flyer'
       }
     };
 
     let currentLang = 'ar';
     let lastWhatsappUrl = '';
+    const isDedicatedHost = window.location.hostname.toLowerCase().startsWith('tajamo3');
+    if (isDedicatedHost) {
+      document.getElementById('flyerLink').setAttribute('href', '/flyer');
+    }
 
     function applyLang(lang) {
       currentLang = I18N[lang] ? lang : 'ar';
@@ -538,7 +547,7 @@
     function renderWaAction() {
       const t = I18N[currentLang];
       const box = document.getElementById('waAction');
-      const pageUrl = window.location.origin + '/tajamo3';
+      const pageUrl = isDedicatedHost ? window.location.origin : (window.location.origin + '/tajamo3');
       const shareHref = 'https://wa.me/?text=' + encodeURIComponent(t.waShareText + pageUrl);
 
       box.innerHTML = '';
@@ -587,6 +596,7 @@
       const t = I18N[currentLang];
 
       const full_name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
       const whatsapp = document.getElementById('whatsapp').value.trim();
       const city = document.getElementById('city').value.trim();
       const field_skills = document.getElementById('fieldSkills').value.trim();
@@ -595,7 +605,7 @@
       const bot_field = document.getElementById('botField').value;
       const roles = Array.from(form.querySelectorAll('input[name="roles"]:checked')).map((el) => el.value);
 
-      if (!full_name || !whatsapp || !city || !field_skills || !consent) {
+      if (!full_name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !whatsapp || !city || !field_skills || !consent) {
         errBox.textContent = t.errRequired;
         errBox.style.display = 'block';
         return;
@@ -606,7 +616,7 @@
         const resp = await fetch('/api/tajamo3/join', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ full_name, whatsapp, city, field_skills, roles, note, language: currentLang, consent, bot_field })
+          body: JSON.stringify({ full_name, email, whatsapp, city, field_skills, roles, note, language: currentLang, consent, bot_field })
         });
         const data = await resp.json();
         if (!resp.ok || !data.ok) throw new Error(data.error || 'Failed');
