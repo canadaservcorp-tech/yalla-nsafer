@@ -27,6 +27,7 @@
     "mammoth": "^1.9.1",
     "pdf-parse": "^2.4.5",
     "pdfkit": "^0.20.2",
+    "qrcode": "^1.5.4",
     "web-push": "^3.6.7"
   },
   "overrides": {

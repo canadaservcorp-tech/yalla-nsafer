@@ -915,3 +915,22 @@ create table if not exists public.source_check_runs (
   ran_at timestamptz not null default now()
 );
 alter table public.source_check_runs enable row level security;
+
+-- Opt-in registrations for the Tajamo3 Shabab l 3arab (Montréal & Laval)
+-- WhatsApp community (/tajamo3, POST /api/tajamo3/join). Sole admin reads
+-- or exports CSV via /api/tajamo3/admin/members(.csv).
+create table if not exists public.tajamo3_members (
+  id uuid primary key default gen_random_uuid(),
+  full_name text not null,
+  whatsapp text not null,
+  city text not null,
+  field_skills text not null,
+  roles text[] not null default '{}',
+  note text,
+  language text not null default 'ar',
+  consent boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create index if not exists tajamo3_members_created_idx on public.tajamo3_members (created_at desc);
+alter table public.tajamo3_members enable row level security;
+
