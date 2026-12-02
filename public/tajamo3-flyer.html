@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملصق QR — تجمع شباب العرب — مونتريال ولافال</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #eef2f1;
+      color: #13221f;
+      padding: 20px;
+    }
+    .controls {
+      max-width: 720px;
+      margin: 0 auto 18px;
+      background: #fff;
+      border: 1px solid #d7e2df;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      direction: ltr;
+    }
+    .controls input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-primary { background: #0f766e; color: #fff; }
+    .btn-outline { background: #f1f5f9; color: #0f172a; text-decoration: none; }
+    .sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+      border: 2px solid #0f766e;
+    }
+    .header {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff;
+      text-align: center;
+      padding: 28px 24px;
+    }
+    .header h1 { margin: 0 0 6px; font-size: 1.9rem; }
+    .header .lat { font-size: 1.15rem; font-weight: 600; color: #fde68a; direction: ltr; }
+    .header .sub { margin: 8px 0 0; color: #d9f2ee; font-size: 0.95rem; }
+    .body { padding: 26px 28px; }
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .col {
+      background: #f8faf9;
+      border: 1px solid #d7e2df;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .col.ltr { direction: ltr; text-align: left; }
+    .col h2 { margin: 0 0 8px; font-size: 1rem; color: #0f766e; }
+    .col ul { margin: 0; padding-inline-start: 18px; font-size: 0.88rem; line-height: 1.65; }
+    .qr-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: #ecfdf5;
+      border: 2px dashed #0f766e;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .qr-frame {
+      background: #fff;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-frame img { width: 190px; height: 190px; display: block; }
+    .qr-text { max-width: 340px; }
+    .qr-text h3 { margin: 0 0 8px; font-size: 1.25rem; color: #115e59; }
+    .qr-text p { margin: 0 0 6px; font-size: 0.94rem; }
+    .url-display {
+      margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      direction: ltr;
+      word-break: break-all;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: #526561;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .controls { display: none; }
+      .sheet { box-shadow: none; max-width: 100%; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <a class="btn btn-outline" href="/tajamo3">← Back to Form</a>
+    <input type="url" id="qrUrlInput" placeholder="https://www.yallansafir.com/tajamo3" />
+    <button type="button" class="btn btn-primary" id="updateBtn">Update QR</button>
+    <button type="button" class="btn btn-primary" id="printBtn">Print Flyer</button>
+  </div>
+
+  <article class="sheet">
+    <header class="header">
+      <h1>تجمع شباب العرب — مونتريال ولافال</h1>
+      <div class="lat">Tajamo3 Shabab l 3arab — Montréal &amp; Laval</div>
+      <p class="sub">صفحة إنسانية واجتماعية لمساعدة بعضنا في الغربة — Espace humain et social d'entraide</p>
+    </header>
+
+    <div class="body">
+      <div class="tri-grid">
+        <div class="col">
+          <h2>بالعربية</h2>
+          <ul>
+            <li>فرص عمل وتوظيف في مونتريال ولافال</li>
+            <li>نصائح مهنية ومساعدة في السيرة الذاتية</li>
+            <li>أنشطة رياضية ولقاءات اجتماعية</li>
+          </ul>
+        </div>
+        <div class="col ltr">
+          <h2>En français</h2>
+          <ul>
+            <li>Offres d'emploi à Montréal et Laval</li>
+            <li>Conseils carrière, CV et entraide</li>
+            <li>Activités sociales et rencontres</li>
+          </ul>
+        </div>
+        <div class="col ltr">
+          <h2>In English</h2>
+          <ul>
+            <li>Job openings in Montréal &amp; Laval</li>
+            <li>Career advice, CV &amp; peer support</li>
+            <li>Social activities &amp; gatherings</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qr-section">
+        <div class="qr-frame">
+          <img id="qrImg" alt="QR Code to join Tajamo3 Shabab l 3arab — Montréal & Laval" />
+        </div>
+        <div class="qr-text">
+          <h3>امسح الرمز للانضمام مجاناً</h3>
+          <p><strong>Scannez pour rejoindre gratuitement</strong></p>
+          <p><strong>Scan to join for free</strong></p>
+          <div class="url-display" id="urlDisplay"></div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <strong>ممنوع السياسة وممنوع الحديث في الدين</strong> — Pas de politique ni de discussions religieuses — No politics, no religious discussions<br />
+        مجموعة مجانية للتعاون والاحترام المتبادل — Free community built on mutual help &amp; respect
+      </div>
+    </div>
+  </article>
+
+  <script>
+    const defaultUrl = window.location.origin + '/tajamo3';
+    const input = document.getElementById('qrUrlInput');
+    const img = document.getElementById('qrImg');
+    const display = document.getElementById('urlDisplay');
+
+    function setQr(url) {
+      const clean = (url || '').trim() || defaultUrl;
+      input.value = clean;
+      display.textContent = clean;
+      img.src = '/api/tajamo3/qr.svg?url=' + encodeURIComponent(clean);
+    }
+
+    document.getElementById('updateBtn').addEventListener('click', () => setQr(input.value));
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') setQr(input.value); });
+    setQr(defaultUrl);
+  </script>
+</body>
+</html>

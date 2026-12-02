@@ -69,6 +69,12 @@ app.get('/index.html', (_req, res) => res.redirect(301, '/'));   // one canonica
 // static middleware so this handles the request instead of it.
 const ADMIN_SHELL = fs.readFileSync(path.join(__dirname, 'public', 'admin.html'), 'utf8');
 app.get('/admin.html', (_req, res) => res.type('html').send(sec.applyNonce(ADMIN_SHELL, res.locals.cspNonce)));
+const TAJAMO3_SHELL = fs.readFileSync(path.join(__dirname, 'public', 'tajamo3.html'), 'utf8');
+const TAJAMO3_FLYER = fs.readFileSync(path.join(__dirname, 'public', 'tajamo3-flyer.html'), 'utf8');
+app.get('/tajamo3', (_req, res) => res.type('html').send(sec.applyNonce(TAJAMO3_SHELL, res.locals.cspNonce)));
+app.get('/tajamo3.html', (_req, res) => res.redirect(301, '/tajamo3'));
+app.get('/tajamo3/flyer', (_req, res) => res.type('html').send(sec.applyNonce(TAJAMO3_FLYER, res.locals.cspNonce)));
+app.get('/tajamo3-flyer.html', (_req, res) => res.redirect(301, '/tajamo3/flyer'));
 app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'ignore', index: false }));
 
 app.get('/robots.txt', (_req, res) => res.type('text/plain').send(seo.robots()));
@@ -259,6 +265,7 @@ app.use('/api/community', require('./routes/community'));               // diasp
 app.use('/api/admin/community', require('./routes/admin-community'));
 app.use('/api/medical-intake', require('./routes/medical-intake'));      // medical-treatment/travel vertical
 app.use('/api/documents', require('./routes/documents'));                // composer 📎 attach button (paid)
+app.use('/api/tajamo3', require('./routes/tajamo3'));                    // Tajamo3 Shabab l 3arab (Montréal & Laval) community signup
 
 // booleans only: enough to tell a missing key from a rejected one without revealing either.
 // Step 7 (deployment prep) — paypal/email are configuration checks, same as
