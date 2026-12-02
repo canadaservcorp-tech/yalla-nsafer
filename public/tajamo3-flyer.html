@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23fff' font-family='sans-serif' font-size='34' font-weight='700'%3ET%3C/text%3E%3C/svg%3E" />
   <title>ملصق QR — تجمع شباب العرب — مونتريال ولافال</title>
   <style>
     * { box-sizing: border-box; }
@@ -130,8 +131,8 @@
 </head>
 <body>
   <div class="controls">
-    <a class="btn btn-outline" href="/tajamo3">← Back to Form</a>
-    <input type="url" id="qrUrlInput" placeholder="https://www.yallansafir.com/tajamo3" />
+    <a class="btn btn-outline" id="backLink" href="/tajamo3">← Back to Form</a>
+    <input type="url" id="qrUrlInput" placeholder="https://tajamo3-montreal-laval.up.railway.app" />
     <button type="button" class="btn btn-primary" id="updateBtn">Update QR</button>
     <button type="button" class="btn btn-primary" id="printBtn">Print Flyer</button>
   </div>
@@ -191,7 +192,11 @@
   </article>
 
   <script>
-    const defaultUrl = window.location.origin + '/tajamo3';
+    const isDedicatedHost = window.location.hostname.toLowerCase().startsWith('tajamo3');
+    if (isDedicatedHost) {
+      document.getElementById('backLink').setAttribute('href', '/');
+    }
+    const defaultUrl = isDedicatedHost ? window.location.origin : (window.location.origin + '/tajamo3');
     const input = document.getElementById('qrUrlInput');
     const img = document.getElementById('qrImg');
     const display = document.getElementById('urlDisplay');

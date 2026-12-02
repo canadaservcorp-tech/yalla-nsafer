@@ -71,6 +71,18 @@ const ADMIN_SHELL = fs.readFileSync(path.join(__dirname, 'public', 'admin.html')
 app.get('/admin.html', (_req, res) => res.type('html').send(sec.applyNonce(ADMIN_SHELL, res.locals.cspNonce)));
 const TAJAMO3_SHELL = fs.readFileSync(path.join(__dirname, 'public', 'tajamo3.html'), 'utf8');
 const TAJAMO3_FLYER = fs.readFileSync(path.join(__dirname, 'public', 'tajamo3-flyer.html'), 'utf8');
+app.get('/', (req, res, next) => {
+  if (String(req.hostname || '').toLowerCase().startsWith('tajamo3')) {
+    return res.type('html').send(sec.applyNonce(TAJAMO3_SHELL, res.locals.cspNonce));
+  }
+  next();
+});
+app.get('/flyer', (req, res, next) => {
+  if (String(req.hostname || '').toLowerCase().startsWith('tajamo3')) {
+    return res.type('html').send(sec.applyNonce(TAJAMO3_FLYER, res.locals.cspNonce));
+  }
+  next();
+});
 app.get('/tajamo3', (_req, res) => res.type('html').send(sec.applyNonce(TAJAMO3_SHELL, res.locals.cspNonce)));
 app.get('/tajamo3.html', (_req, res) => res.redirect(301, '/tajamo3'));
 app.get('/tajamo3/flyer', (_req, res) => res.type('html').send(sec.applyNonce(TAJAMO3_FLYER, res.locals.cspNonce)));
