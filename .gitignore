@@ -4,3 +4,8 @@ node_modules/
 !.env.example
 *.log
 .DS_Store
+
+# Hygiene & secrets (GITHUB-RULES.md)
+data/
+output/
+*.db
