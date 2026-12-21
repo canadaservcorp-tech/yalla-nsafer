@@ -87,6 +87,8 @@ app.get('/tajamo3', (_req, res) => res.type('html').send(sec.applyNonce(TAJAMO3_
 app.get('/tajamo3.html', (_req, res) => res.redirect(301, '/tajamo3'));
 app.get('/tajamo3/flyer', (_req, res) => res.type('html').send(sec.applyNonce(TAJAMO3_FLYER, res.locals.cspNonce)));
 app.get('/tajamo3-flyer.html', (_req, res) => res.redirect(301, '/tajamo3/flyer'));
+// browsers ask for /favicon.ico on their own; send them the PNG icon
+app.get('/favicon.ico', (_req, res) => res.redirect(301, '/icons/icon-32.png'));
 app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'ignore', index: false }));
 
 app.get('/robots.txt', (_req, res) => res.type('text/plain').send(seo.robots()));
